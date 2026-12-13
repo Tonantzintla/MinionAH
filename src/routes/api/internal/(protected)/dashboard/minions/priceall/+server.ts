@@ -6,7 +6,8 @@ export const PATCH: RequestHandler = async ({ fetch }) => {
     const minions: Record<string, number> = await fetch("/api/craftcost/minions").then((r) => r.json());
 
     const prismapromises = Object.keys(minions).map((minion) => {
-      return prisma.minion.update({
+      // updateMany skips recipes for minions not in the database (e.g. the removed Fishing Minion) instead of throwing
+      return prisma.minion.updateMany({
         where: { id: minion },
         data: { craftCost: minions[minion] }
       });

@@ -24,8 +24,8 @@ export const GET: RequestHandler = async () => {
   // convert to array so we can use .filter
   const itemsArray = Object.values(items);
 
-  // Filter items so that only minions are returned, only minions have generator_tier
-  const minions = itemsArray.filter((item: any) => item.generator_tier) as Minion[];
+  // Only minions have generator_tier; soulbound ones (the legacy Fishing Minion) can't be traded
+  const minions = itemsArray.filter((item: any) => item.generator_tier && !item.soulbound) as Minion[];
 
   // Sort minions first by name, then by tier so that the order is correct
   minions.sort((a: any, b: any) => {
